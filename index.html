@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>매일매일 수수께끼 퀴즈</title>
+    <meta name="description" content="매일 새로운 수수께끼 10문제를 풀고 점수를 관리해보세요!" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <!-- 배경 애니메이션 요소 -->
+      <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+
+      <main class="container">
+        <!-- 시작 화면 -->
+        <section id="start-screen" class="glass-card active">
+          <h1 class="title">🧩 매일매일 수수께끼</h1>
+          <p class="subtitle">오늘의 퀴즈 10문제를 준비했습니다.<br>닉네임을 입력하고 시작하세요!</p>
+          
+          <div class="input-group">
+            <input type="text" id="nickname-input" placeholder="닉네임을 입력하세요" maxlength="15">
+            <button id="start-btn" class="primary-btn">시작하기</button>
+          </div>
+        </section>
+
+        <!-- 로딩 화면 -->
+        <section id="loading-screen" class="glass-card">
+          <div class="loader"></div>
+          <p>Gemini가 창의적인 수수께끼를 생성 중입니다...</p>
+        </section>
+
+        <!-- 퀴즈 화면 -->
+        <section id="quiz-screen" class="glass-card">
+          <div class="quiz-header">
+            <span id="question-number">문제 1 / 10</span>
+            <div class="progress-bar">
+              <div id="progress-fill" style="width: 10%;"></div>
+            </div>
+          </div>
+          
+          <div class="question-container">
+            <h2 id="question-text">질문이 여기에 표시됩니다.</h2>
+          </div>
+
+          <div class="answer-group">
+            <input type="text" id="answer-input" placeholder="정답을 직접 입력하세요" autocomplete="off">
+            <button id="submit-answer-btn" class="primary-btn">제출</button>
+          </div>
+          
+          <div id="feedback" class="feedback"></div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section id="result-screen" class="glass-card">
+          <h2 class="title">🎉 퀴즈 완료!</h2>
+          <div class="score-display">
+            <span class="score-label">당신의 점수는</span>
+            <span id="final-score" class="score-value">0 / 10</span>
+          </div>
+          
+          <div class="stats-container">
+            <h3>성적 히스토리</h3>
+            <ul id="history-list">
+              <!-- 히스토리 아이템이 여기에 추가됨 -->
+            </ul>
+          </div>
+
+          <button id="restart-btn" class="secondary-btn">다시 하기</button>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
